@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Rubik:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Nunito Sans', system-ui, sans-serif;
+  --font-display: 'Rubik', system-ui, sans-serif;
+
+  /* Brand (rose) — primary CTAs, links, active states */
+  --color-brand-50: #fff1f2;
+  --color-brand-100: #ffe4e6;
+  --color-brand-200: #fecdd3;
+  --color-brand-300: #fda4af;
+  --color-brand-400: #fb7185;
+  --color-brand-500: #f43f5e;
+  --color-brand-600: #e11d48;
+  --color-brand-700: #be123c;
+  --color-brand-800: #9f1239;
+  --color-brand-900: #881337;
+
+  /* Ink (deep indigo) — header, footer, headings */
+  --color-ink-700: #312e81;
+  --color-ink-800: #28245f;
+  --color-ink-900: #1e1b4b;
+  --color-ink-950: #13112f;
+
+  /* Surfaces */
+  --color-canvas: #f4f4f8;
+}
+
+/* Tailwind sizes are rem-based, so this scales all text (and spacing) together. */
+html {
+  font-size: 17px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 23px;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: #1f2937;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+}
+
+/* Hero category cards (Home page) */
+.hero-tile {
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.hero-tile__icon,
+.hero-tile__name {
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.hero-tile:hover,
+.hero-tile:focus-visible {
+  transform: translateY(-10px) scale(1.03);
+}
+
+.hero-tile:hover .hero-tile__icon,
+.hero-tile:focus-visible .hero-tile__icon {
+  transform: scale(1.15) rotate(-6deg);
+}
+
+/* Purple (glass) cards */
+.hero-tile--glass:hover,
+.hero-tile--glass:focus-visible {
+  background-color: rgb(255 255 255 / 0.16);
+  border-color: rgb(251 191 36 / 0.7);
+  box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(251 191 36 / 0.35), 0 0 24px rgb(251 191 36 / 0.25);
+}
+
+.hero-tile--glass:hover .hero-tile__name,
+.hero-tile--glass:focus-visible .hero-tile__name {
+  color: #fcd34d;
+}
+
+/* White cards */
+.hero-tile--light:hover,
+.hero-tile--light:focus-visible {
+  border-color: #fda4af;
+  box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.55), 0 0 0 1px #fda4af, 0 0 24px rgb(244 63 94 / 0.35);
+}
+
+.hero-tile--light:hover .hero-tile__name,
+.hero-tile--light:focus-visible .hero-tile__name {
+  color: #e11d48;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
